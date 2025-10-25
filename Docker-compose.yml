@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./carrental-backend
+    container_name: backend
+    ports:
+      - "8085:8085"
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+    networks:
+      - app-network
+
+  frontend:
+    build: ./carrental-frontend
+    container_name: frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+#docker build -t carrental-frontend .
+#docker build -t carrental-backend .
+#docker compose up -d --build
